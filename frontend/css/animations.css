@@ -1,0 +1,8 @@
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } }
+@keyframes breathe { 50% { transform: scale(1.05); } }
+.message { animation: fade-up .25s ease; }
+.orb { animation: breathe 4s ease-in-out infinite; }
+.btn { transition: filter .15s ease, transform .15s ease; }
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

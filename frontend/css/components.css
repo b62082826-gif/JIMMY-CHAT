@@ -1,0 +1,33 @@
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+.btn { border: 1px solid var(--line); background: var(--glass); border-radius: 12px; padding: 9px 14px; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 600; }
+.btn.icon { min-width: 44px; min-height: 44px; }
+.btn.small { padding: 4px 8px; background: none; border: 0; color: var(--muted); }
+.field { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; width: 100%; }
+.model { width: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); font-size: 13px; }
+.status { margin-left: auto; font-size: 13px; color: var(--muted); }
+.status::before { content: "●"; margin-right: 6px; }
+.status[data-state="online"]::before { color: #4CC38A; }
+.status[data-state="offline"]::before { color: #E5646E; }
+.item { display: flex; align-items: center; border-radius: 12px; }
+.item.active { background: var(--glass); }
+.item .title { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 10px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.welcome .orb { margin: 0 auto 20px; }
+.welcome p { color: var(--muted); margin: 8px 0 24px; }
+.prompts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.message { align-self: flex-end; max-width: 85%; padding: 10px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.message.assistant { align-self: flex-start; }
+.message footer { display: flex; justify-content: flex-end; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
+.composer { padding: 12px; }
+.composer textarea { width: 100%; background: none; border: 0; outline: 0; resize: none; max-height: 180px; }
+.composer:focus-within { border-color: var(--accent); }
+.composer-row { display: flex; align-items: center; gap: var(--gap); }
+.composer-row .btn { margin-left: auto; }
+.modal { margin: auto; width: min(440px, calc(100% - 32px)); padding: 24px; color: var(--text); }
+.modal[open] { background: var(--surface); }
+.modal::backdrop { background: rgba(0,0,0,0.5); }
+.modal form { display: grid; gap: 16px; }
+.modal label { display: grid; gap: 6px; }
+.toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); padding: 12px 18px; width: max-content; max-width: calc(100% - 32px); background: var(--surface); z-index: 10; }

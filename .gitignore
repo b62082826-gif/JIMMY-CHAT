@@ -1,0 +1,11 @@
+backend/target/
+backend/build/
+_site/
+.env
+*.db
+*.db-*
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+.DS_Store

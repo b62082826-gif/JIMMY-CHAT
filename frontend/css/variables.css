@@ -1,0 +1,13 @@
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #08090D; --surface: #11131A; --text: #F5F6FA; --muted: #969BA8;
+  --accent: #8AB4FF; --on-accent: #08090D; --glass: rgba(255,255,255,0.07);
+  --line: rgba(255,255,255,0.10);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F7FB; --surface: #FFFFFF; --text: #171923; --muted: #777D8C;
+  --accent: #477FEA; --on-accent: #FFFFFF; --glass: rgba(255,255,255,0.65);
+  --line: rgba(23,25,35,0.10);
+}
+:root { --radius: 18px; --gap: 12px; --sidebar: 280px; }

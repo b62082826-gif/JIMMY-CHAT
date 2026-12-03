@@ -1,0 +1,53 @@
+name: Deploy frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          for f in frontend/js/*.js; do
+            node --input-type=module --check < "$f"
+          done
+      - name: Validate local references
+        run: |
+          grep -oE '(href|src)="frontend/[^"]+"' index.html | cut -d'"' -f2 | while read -r f; do
+            test -f "$f" || { echo "Missing file: $f"; exit 1; }
+          done
+          if grep -nE '(href|src)="/' index.html; then
+            echo "Use relative paths so repository subpaths work"; exit 1
+          fi
+      - name: Assemble static site
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r frontend _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
