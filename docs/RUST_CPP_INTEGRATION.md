@@ -1,6 +1,6 @@
 # Rust / C++ integration plan
 
-Cargo compiles the C++ through `cxx-build` (`backend/build.rs`). CMake is only for
+Cargo compiles the C++ through `cxx-build` (`apps/api/build.rs`, sources in `engine/`). CMake is only for
 building and testing the engine without Rust.
 
 | Step | Phase | Work |

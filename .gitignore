@@ -1,5 +1,5 @@
-backend/target/
-backend/build/
+apps/api/target/
+build/
 _site/
 .env
 *.db
