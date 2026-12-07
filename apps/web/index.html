@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>minimal</title>
+  <link rel="icon" href="public/assets/icons/logo.svg">
+  <link rel="stylesheet" href="src/styles/variables.css">
+  <link rel="stylesheet" href="src/styles/reset.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/glass.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/animations.css">
+  <link rel="stylesheet" href="src/styles/responsive.css">
+  <script type="module" src="src/scripts/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar glass" id="sidebar">
+      <div class="brand"><img src="public/assets/icons/logo.svg" alt="" width="28" height="28"><span>minimal</span></div>
+      <button class="btn primary" id="newChat" data-i18n="newChat">New chat</button>
+      <input class="field" id="search" type="search" data-i18n-placeholder="search" placeholder="Search history">
+      <nav class="history" id="history" aria-label="Conversations"></nav>
+      <button class="btn" id="openSettings" data-i18n="settings">Settings</button>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar glass">
+        <button class="btn icon" id="toggleSidebar" aria-label="Toggle sidebar">☰</button>
+        <select class="field model" id="model" aria-label="Model" disabled><option data-i18n="noModel">No model yet</option></select>
+        <span class="status" id="status" data-state="unknown" role="status"></span>
+      </header>
+
+      <section class="scroll" id="scroll">
+        <div class="welcome" id="welcome">
+          <img class="orb" src="public/assets/icons/logo.svg" alt="" width="72" height="72">
+          <h1 data-i18n="welcome">How can I help today?</h1>
+          <p data-i18n="tagline">A private AI chat that runs on your own server.</p>
+          <div class="prompts" id="prompts"></div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <form class="composer glass" id="composer">
+        <textarea id="input" rows="1" maxlength="4000" data-i18n-placeholder="placeholder" placeholder="Message minimal"></textarea>
+        <div class="composer-row">
+          <span class="muted"><span id="count">0</span>/4000</span>
+          <span class="muted hint" data-i18n="hint">Enter to send, Shift+Enter for a new line</span>
+          <button class="btn primary" type="submit" data-i18n="send">Send</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <dialog class="modal glass" id="settings">
+    <form method="dialog">
+      <h2 data-i18n="settings">Settings</h2>
+      <label><span data-i18n="theme">Appearance</span>
+        <select class="field" id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+      <label><span data-i18n="language">Language</span>
+        <select class="field" id="language"><option value="en">English</option><option value="th">ไทย</option></select></label>
+      <label><span data-i18n="apiUrl">API address</span>
+        <input class="field" id="apiUrl" type="url" placeholder="https://your-backend.example/api/v1"></label>
+      <p class="muted" data-i18n="privacy">Conversations are stored in this browser only.</p>
+      <button class="btn primary" value="close" data-i18n="done">Done</button>
+    </form>
+  </dialog>
+  <div class="toast glass" id="toast" role="alert" hidden></div>
+</body>
+</html>
